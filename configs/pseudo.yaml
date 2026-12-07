@@ -1,0 +1,52 @@
+source: outputs/pseudo_ranking.csv (val subset, tiny teacher)
+min_gt_to_rank: 30
+classes:
+  bicycle:
+    method: plain+nms
+    thr: 0.353
+    ranked: false
+    val_gt: 16
+    val_F1: 0.323
+    thr_from: nuscenes_mini
+  bus:
+    method: plain+nms
+    thr: 0.655
+    ranked: false
+    val_gt: 27
+    val_F1: 0.667
+    thr_from: nuscenes_mini
+  car:
+    method: plain+nms
+    thr: 0.358
+    ranked: true
+    val_gt: 936
+    val_F1: 0.796
+    thr_from: kitti
+  cyclist:
+    method: descriptive+nms
+    thr: 0.437
+    ranked: true
+    val_gt: 52
+    val_F1: 0.51
+    thr_from: kitti
+  motorcycle:
+    method: plain+nms
+    thr: 0.467
+    ranked: false
+    val_gt: 23
+    val_F1: 0.312
+    thr_from: nuscenes_mini
+  pedestrian:
+    method: agree(desc,plain)
+    thr: 0.245
+    ranked: true
+    val_gt: 297
+    val_F1: 0.376
+    thr_from: nuscenes_mini
+  truck:
+    method: plain
+    thr: 0.463
+    ranked: true
+    val_gt: 101
+    val_F1: 0.662
+    thr_from: kitti

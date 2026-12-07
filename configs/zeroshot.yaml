@@ -1,0 +1,31 @@
+# Zero-shot teacher benchmark. One forward per (class phrase, image): clean phrase->class mapping.
+split: val                 # test is sealed: never used here
+subset: {n: 150, seed: 0}  # per dataset, for prompt sweeps (236 ms per image-phrase on RTX 4060)
+box_threshold: 0.15        # low on purpose: raw predictions are stored, thresholds applied at eval time
+text_threshold: 0.10
+batch_size: 2
+models:
+  gdino_tiny: IDEA-Research/grounding-dino-tiny
+  gdino_base: IDEA-Research/grounding-dino-base
+prompts:
+  plain:
+    car: car
+    truck: truck
+    bus: bus
+    pedestrian: pedestrian
+    cyclist: cyclist
+    bicycle: bicycle
+    motorcycle: motorcycle
+  descriptive:
+    car: a passenger car
+    truck: a truck
+    bus: a bus
+    pedestrian: a person walking
+    cyclist: a person riding a bicycle
+    bicycle: a bicycle
+    motorcycle: a motorcycle
+  synonyms:            # weak classes only: does wording matter?
+    pedestrian: person
+    cyclist: rider
+    bicycle: bike
+    motorcycle: motorbike

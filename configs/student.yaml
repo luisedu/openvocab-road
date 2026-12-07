@@ -1,0 +1,19 @@
+# Student matrix. Fixed iteration budget so small label sets are not starved of updates.
+weights: data/weights/yolo11s.pt     # public COCO-pretrained init, same for every setup
+imgsz: 640
+batch: 16
+iterations: 3000                      # epochs = ceil(iterations / ceil(n_train / batch))
+seed: 0
+pool_n: 1200                          # KITTI train images used for every setup (same ones as the pseudo-labels)
+fractions: [0.1, 0.25, 1.0]
+setups:
+  gt_f10:   {gt_fraction: 0.10, pseudo_rest: false}
+  gt_f25:   {gt_fraction: 0.25, pseudo_rest: false}
+  gt_f100:  {gt_fraction: 1.00, pseudo_rest: false}
+  pseudo:   {gt_fraction: 0.00, pseudo_rest: true}
+  mix_f10:  {gt_fraction: 0.10, pseudo_rest: true}
+  mix_f25:  {gt_fraction: 0.25, pseudo_rest: true}
+  gt_full:  {full_kitti_train: true}   # reference: real labels on all KITTI train images
+  # Added after seeing val results: gt_full (same 3000-iteration budget = only 10 epochs) scored below gt_f100,
+  # i.e. it was under-trained. This longer run (about 38 epochs) is the fair real-label reference. Test was not used for this decision.
+  gt_full_long: {full_kitti_train: true, iterations: 12000}

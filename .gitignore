@@ -1,0 +1,14 @@
+data/
+outputs/
+runs/
+.venv/
+__pycache__/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.parquet
+.pytest_cache/
+.ruff_cache/
+configs/paths.local.yaml
+notes/

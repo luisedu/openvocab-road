@@ -1,0 +1,6 @@
+# Copy to configs/paths.local.yaml (git-ignored) and edit.
+kitti_root: ~/datasets/kitti/object/data_object_image_2      # contains training/image_2/000000.png ...
+nuscenes_root: ~/datasets/nuscenes/v1.0-mini                 # contains samples/, v1.0-mini/, maps/
+# Path components below an allowed root that contain any of these words are refused, even inside an
+# allowed folder. Use it to keep private or look-alike folders out (case-insensitive).
+blocked_substrings: []
